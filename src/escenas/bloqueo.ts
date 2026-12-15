@@ -1,3 +1,4 @@
+import './bloqueo.css'
 // Escena: pantalla de bloqueo (diseño 3, "Maniático")
 // Devuelve el HTML de la escena para que main.ts lo meta dentro del teléfono.
 

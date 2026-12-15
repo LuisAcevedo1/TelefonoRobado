@@ -1,0 +1,48 @@
+.pantalla-bloqueo {
+    background-color: #f4efe1;
+    height: 100%;
+    padding: 40px 20px 24px;
+    box-sizing: border-box;
+    color: #3a3a2e;
+    display: flex;
+    flex-direction: column;
+    /* Mismo espacio entre todos los hijos (hora, fecha, mensaje, tareas, botón) */
+    gap: 12px;
+}
+
+.hora {
+    font-size: 3rem;
+    text-align: center;
+}
+.fecha{
+    color: #7a7560;
+    text-align: center;
+}
+
+.mensaje-fijado{
+    background-color: #fcebeb;
+    border: 1px solid #f09595;
+    color: #791f1f;
+    padding: 10px;
+    border-radius: 8px;
+
+    /* Sin el margen por defecto del <p>: la separación la pone el gap */
+    margin: 0;
+}
+
+.tareas{
+    background-color: white;
+    border: 1px solid #d8d0b4;
+    border-radius: 5px;
+    padding: 5px;
+}
+.tareas ul{
+  list-style: none;
+  padding-left: 0;
+  margin-left: 0;
+                   
+}
+/* Selector descendiente: solo el <h2> que está dentro de .tareas */
+.tareas h2 {
+    margin-top: 0;
+}
