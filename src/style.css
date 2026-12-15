@@ -1,0 +1,19 @@
+body{
+  display: flex;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+  
+  margin: 0;
+
+}
+
+.telefono{
+  border-radius: 30px;
+  border-style: solid;
+  border-width: 10px;
+  border-color: black;
+
+  width: 360px;
+  height: 740px;
+}
