@@ -16,6 +16,6 @@
     "vite": "^8.4.3"
   },
   "dependencies": {
-    "@tabler/icons-webfont": "^3.59.0"
+    "@tabler/icons": "^3.59.0"
   }
 }
