@@ -33,16 +33,37 @@
 .tareas{
     background-color: white;
     border: 1px solid #d8d0b4;
-    border-radius: 5px;
-    padding: 5px;
+    /* Mismos valores que .mensaje-fijado para que las dos cajas combinen */
+    border-radius: 8px;
+    padding: 10px;
 }
+
 .tareas ul{
-  list-style: none;
-  padding-left: 0;
-  margin-left: 0;
-                   
+    list-style: none;
+    padding-left: 0;
+    /* El <ul> trae margen arriba y abajo: se lo quitamos */
+    margin: 0;
 }
+
 /* Selector descendiente: solo el <h2> que está dentro de .tareas */
 .tareas h2 {
     margin-top: 0;
+    margin-bottom: 6px;
+    /* Título pequeño y discreto, como una etiqueta */
+    font-size: 0.9rem;
+    color: #7a7560;
+}
+
+/* Tareas hechas: más apagadas que las pendientes */
+.tareas s {
+    color: #7a7560;
+}
+
+.desbloquear{
+    margin-top: auto;
+    color: #7a7560;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font: inherit;
 }
