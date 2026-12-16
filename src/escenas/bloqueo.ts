@@ -30,6 +30,6 @@ export function pantallaBloqueo(): string {
 export function iniciarReloj(): void { 
   setInterval(() => {
     const hora = document.querySelector('.hora')
-    hora!.textContent = `${obtenerHora()}`
-}, 1000)
+    if (hora) { hora.textContent = obtenerHora() }
+  }, 1000)
 }
