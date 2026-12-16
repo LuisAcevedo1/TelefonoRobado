@@ -5,6 +5,7 @@ body{
   align-items: center;
   font-family: system-ui, sans-serif;
   margin: 0;
+  background-color: #f4efe1;
 
 }
 
@@ -35,9 +36,20 @@ h1 {
   transform: translateX(-50%);
   top: 10px;
   border-radius: 20px;
+  z-index: 1;
 
 }
 
 .pantalla{
   height: 100%;
 }
+
+/* Iconos SVG de Tabler: miden lo mismo que el texto (1em),
+   así se agrandan con el font-size del elemento donde estén */
+.icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
+.soltando { transition: transform 0.3s ease, opacity 0.3s ease; }

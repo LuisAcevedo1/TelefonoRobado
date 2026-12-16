@@ -21,7 +21,7 @@ export function pantallaBloqueo(): string {
         </ul>
       </section>
 
-      <button class="desbloquear" type="button">Toca para desbloquear</button>
+      <button class="desbloquear" type="button">Desliza para desbloquear</button>
 
     </section>
   `

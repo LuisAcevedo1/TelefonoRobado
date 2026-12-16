@@ -1,5 +1,4 @@
 import './style.css'
-import '@tabler/icons-webfont/dist/tabler-icons.min.css'
 import { pantallaInicio } from './escenas/inicio';
 import { pantallaBloqueo } from './escenas/bloqueo';
 import { iniciarReloj } from './utils/reloj';
@@ -13,9 +12,45 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = /*html*/`
 `
 iniciarReloj();
 
-const boton = document.querySelector('.desbloquear')     // 1. busca el botón de desbloquear
+const bloqueo = document.querySelector('.pantalla-bloqueo') as HTMLElement;
+let inicioX = 0;
+let arrastrando = false;
 
-boton!.addEventListener('click', () => {         // 2. "cuando lo toquen, haz esto:"
-  const pantalla = document.querySelector('.pantalla') // 3. busca el hueco
-  pantalla!.innerHTML = pantallaInicio();                   // 4. pon la escena de inicio
+bloqueo.addEventListener('pointermove', (e) => {
+  if(arrastrando){
+    let distancia = e.clientX - inicioX;
+    distancia = Math.max(0, distancia)
+    bloqueo.style.transform = `translateX(${distancia}px)`
+    bloqueo.style.opacity = `${1 - distancia / 200}`
+  }
 })
+
+bloqueo.addEventListener('pointerdown', (e) => {
+  arrastrando = true;
+  inicioX = e.clientX;
+ 
+  bloqueo.setPointerCapture(e.pointerId);
+  bloqueo.classList.remove('soltando')
+});
+
+bloqueo.addEventListener('pointerup', (e) => {
+  bloqueo.classList.add('soltando')
+  arrastrando= false
+  const finX = e.clientX;
+  const distancia = finX - inicioX; 
+  const distanciaMinima = 80;
+
+  if (distancia >= distanciaMinima) {
+    bloqueo.style.transform = `translateX(100%)`
+    bloqueo.style.opacity = `0`
+    bloqueo.addEventListener('transitionend', () => {
+        const pantalla = document.querySelector('.pantalla') 
+        pantalla!.innerHTML = pantallaInicio();
+    }, { once: true })
+  } else {
+    const desbloquear = document.querySelector('.desbloquear')
+    desbloquear!.textContent = "Desliza más para desbloquear"
+    bloqueo.style.transform = `translateX(0)`
+    bloqueo.style.opacity = `1`
+  }
+});
