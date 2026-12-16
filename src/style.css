@@ -3,17 +3,37 @@ body{
   min-height: 100vh;
   justify-content: center;
   align-items: center;
-  
+  font-family: system-ui, sans-serif;
   margin: 0;
 
 }
 
 .telefono{
   border-radius: 30px;
-  border-style: solid;
-  border-width: 10px;
-  border-color: black;
+  border: 10px solid black;
 
-  width: 360px;
-  height: 740px;
+  /* Alto adaptable: 740px como máximo, o el 80% de la ventana si es más pequeña */
+  height: min(740px, 80vh);
+  /* El ancho se calcula solo a partir del alto, manteniendo la forma de teléfono */
+  aspect-ratio: 9 / 18.5;
+  /* Recorta lo que se salga por las esquinas redondeadas */
+  overflow: hidden;
+  position: relative;
+}
+
+h1 {
+  margin: 12px 0;
+  text-align: center;
+}
+
+.isla {
+  position: absolute;
+  background-color: black;
+  width: 90px;
+  height: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 10px;
+  border-radius: 20px;
+
 }

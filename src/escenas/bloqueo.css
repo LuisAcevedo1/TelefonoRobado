@@ -1,0 +1,69 @@
+.pantalla-bloqueo {
+    background-color: #f4efe1;
+    height: 100%;
+    padding: 40px 20px 24px;
+    box-sizing: border-box;
+    color: #3a3a2e;
+    display: flex;
+    flex-direction: column;
+    /* Mismo espacio entre todos los hijos (hora, fecha, mensaje, tareas, botón) */
+    gap: 12px;
+}
+
+.hora {
+    font-size: 3rem;
+    text-align: center;
+}
+.fecha{
+    color: #7a7560;
+    text-align: center;
+}
+
+.mensaje-fijado{
+    background-color: #fcebeb;
+    border: 1px solid #f09595;
+    color: #791f1f;
+    padding: 10px;
+    border-radius: 8px;
+
+    /* Sin el margen por defecto del <p>: la separación la pone el gap */
+    margin: 0;
+}
+
+.tareas{
+    background-color: white;
+    border: 1px solid #d8d0b4;
+    /* Mismos valores que .mensaje-fijado para que las dos cajas combinen */
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.tareas ul{
+    list-style: none;
+    padding-left: 0;
+    /* El <ul> trae margen arriba y abajo: se lo quitamos */
+    margin: 0;
+}
+
+/* Selector descendiente: solo el <h2> que está dentro de .tareas */
+.tareas h2 {
+    margin-top: 0;
+    margin-bottom: 6px;
+    /* Título pequeño y discreto, como una etiqueta */
+    font-size: 0.9rem;
+    color: #7a7560;
+}
+
+/* Tareas hechas: más apagadas que las pendientes */
+.tareas s {
+    color: #7a7560;
+}
+
+.desbloquear{
+    margin-top: auto;
+    color: #7a7560;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font: inherit;
+}
