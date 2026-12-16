@@ -7,7 +7,7 @@ export function pantallaBloqueo(): string {
   return /*html*/`
     <section class="pantalla-bloqueo" aria-label="Pantalla de bloqueo">
 
-      <time class="hora">${obtenerHora()}</time>
+      <time class="hora reloj">${obtenerHora()}</time>
       <time class="fecha" datetime="2026-03-13">viernes, 13 de marzo</time>
 
       <p class="mensaje-fijado">Si encuentras este celular, estoy muerto.</p>
@@ -25,11 +25,4 @@ export function pantallaBloqueo(): string {
 
     </section>
   `
-}
-
-export function iniciarReloj(): void { 
-  setInterval(() => {
-    const hora = document.querySelector('.hora')
-    if (hora) { hora.textContent = obtenerHora() }
-  }, 1000)
 }

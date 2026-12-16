@@ -5,3 +5,11 @@ export function obtenerHora(): string{
     const formatted = `${hours}:${minutes}`;
     return formatted;
 }
+
+
+export function iniciarReloj(): void { 
+  setInterval(() => {
+    const horas = document.querySelectorAll('.reloj')
+    horas.forEach((hora) => hora.textContent = `${obtenerHora()}`)
+  }, 1000)
+}

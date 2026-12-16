@@ -1,0 +1,113 @@
+
+.pantalla-inicio{
+    background-color: #f4efe1;
+    height: 100%;
+    padding: 10px 20px 24px;
+    box-sizing: border-box;
+    color: #3a3a2e;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.barra-estado{
+    display: flex;
+    justify-content: space-between;
+}
+
+.fecha-inicio{
+    color: #7a7560;
+    text-align: center;
+}
+
+.apps{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.app{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+}
+
+.app-icono{
+    border-radius: 14px;
+    width: 64px;
+    height: 64px;
+    font-size: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+}
+
+[data-app="mensajes"] .app-icono {
+     background: #9fe1cb; 
+     color: #085041;
+}
+[data-app="notas"] .app-icono {
+     background: #fac775; 
+     color:#633806;
+}
+[data-app="galeria"] .app-icono {
+     background: #cecbf6; 
+     color: #3c3489;
+}
+[data-app="calendario"] .app-icono {
+     background: #f7c1c1; 
+     color: #791f1f;
+}
+
+.app-globo, .app-candado {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    font-size: 0.7rem;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    border-radius: 50%;
+    right: -6%;
+}
+
+.app-globo {
+    top:-5px;
+    background-color: #e24b4a;
+    color: #ffffff;
+}
+
+.app-candado {
+    bottom: -5px;
+    background-color: #a7a786;
+    color: #000000;
+}
+
+.apps, .dock{
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.dock{
+    display: flex;
+    justify-content: space-around;
+    background-color: #e9e2cc;
+    border-radius: 20px;
+    padding: 10px;
+    margin-top: auto;
+}
+.app, .dock-app{
+    cursor: pointer;
+    background: none;
+    border: none;
+    font: inherit;
+}
+
+.dock-app{
+    font-size: 1.6rem;
+}

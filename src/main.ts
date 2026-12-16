@@ -1,6 +1,8 @@
 import './style.css'
-import { iniciarReloj, pantallaBloqueo } from './escenas/bloqueo'
+import '@tabler/icons-webfont/dist/tabler-icons.min.css'
 import { pantallaInicio } from './escenas/inicio';
+import { pantallaBloqueo } from './escenas/bloqueo';
+import { iniciarReloj } from './utils/reloj';
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = /*html*/`
   <h1>El teléfono perdido</h1>
   <main class="telefono">
